@@ -48,38 +48,41 @@ h3{margin:18px 0 8px;font-size:.85rem;color:var(--accent);font-weight:600}
 .trk{border-left:4px solid var(--accent);background:#252b30;border-radius:3px}
 canvas,#instWave{background:#171b1e}#instWave{height:96px}
 .nm,.st,select{background:#171b1e}
+.adv{margin-bottom:14px}.adv>summary{cursor:pointer;padding:12px 4px;color:var(--accent);font-weight:600}
+button.main{width:100%;justify-content:center;font-size:1.1rem;padding:16px}
 </style>
 </head>
 <body>
 <main>
 <h1>Song Studio</h1>
-<p class="lede">Add a beat, record your parts, and the studio cleans, tightens and masters them. Everything stays on your device.</p>
+<p class="lede">Pick a dancehall riddim, record your vocals, and tap one button. The studio cleans, tightens and masters your song on your device.</p>
 
 <section id="s1">
-<h2>1. Instrumental</h2>
-<p class="hint">Upload your beat or backing track (MP3, WAV, M4A).</p>
-<label class="file">Choose instrumental<input type="file" id="instFile" accept="audio/*"></label>
+<h2>1. Pick your beat</h2>
+<p class="hint">Tap a dancehall riddim to use it, or upload your own beat.</p>
+<div class="row" id="beats"></div><label class="file" style="margin-top:10px">Upload my own beat<input type="file" id="instFile" accept="audio/*"></label>
 <div class="status" id="instStatus">No file yet.</div>
 <canvas id="instWave" aria-hidden="true"></canvas>
-<div class="row" style="margin-top:12px"><label class="stl">Tempo <input type="number" id="bpm" class="st" min="40" max="220" step="0.1"> BPM</label><button id="half">÷2</button><button id="dbl2">×2</button><button id="detBtn">Detect again</button></div>
-<div class="status" id="bpmSt">The tempo is detected when you add an instrumental.</div>
+<details class="adv"><summary>Tempo (auto-detected)</summary><div class="row" style="margin-top:12px"><label class="stl">Tempo <input type="number" id="bpm" class="st" min="40" max="220" step="0.1"> BPM</label><button id="half">÷2</button><button id="dbl2">×2</button><button id="detBtn">Detect again</button></div>
+<div class="status" id="bpmSt">The tempo is detected when you add an instrumental.</div></details>
 </section>
 
 <section id="s2">
-<h2>2. Vocals, part by part</h2>
-<p class="hint">Record each part (verse, chorus, bridge…) on its own. Set where the part starts in the song. After a 3-second countdown, your instrumental plays from that spot while you record. Use headphones.</p>
+<h2>2. Record your vocals</h2>
+<p class="hint">Put on headphones and tap Record. After a 3-second countdown the beat plays and you sing. For a verse and a chorus, tap Add part and record each one separately.</p>
 <div id="trks"></div>
 <div class="row"><button id="addBtn">Add part</button><button id="allBtn" disabled>Listen to everything</button></div>
 <div class="status" id="tStatus"></div>
 </section>
 
-<section id="s3"><h2>3. Effects rack</h2><p class="hint">Pick a preset, then adjust. Auto-fit, clean-up and effects are applied when you master.</p><label class="ctl">Preset<select id="preset"><option value="trap" selected>Trap vocals</option><option value="clean">Clean pop</option><option value="raw">Raw, no effects</option></select></label><h3>Auto-fit to the beat</h3><label class="ctl">Mode<select id="fitMode"><option value="off">Off</option><option value="shift">Shift each part to the beat</option><option value="tight" selected>Tighten every phrase to the beat</option></select></label><label class="ctl">Snap to<select id="gridDiv"><option value="1">Quarter notes</option><option value="2" selected>Eighth notes</option><option value="4">Sixteenth notes</option></select></label><label class="ctl">Strength<output></output><input type="range" id="fitStr" min="0" max="100" step="5" value="70" data-u="%"></label><h3>Clean-up</h3><label class="ctl">Remove background noise<output></output><input type="range" id="dn" min="0" max="100" step="5" value="45" data-u="%"></label><h3>Vocal effects</h3><label class="ctl">Vocal volume<output></output><input type="range" id="vocDb" min="-12" max="6" step="0.5" value="0" data-u=" dB"></label><label class="ctl">Presence<output></output><input type="range" id="pres" min="0" max="8" step="0.5" value="4" data-u=" dB"></label><label class="ctl">Warmth<output></output><input type="range" id="warm" min="0" max="100" step="5" value="30" data-u="%"></label><label class="ctl">Double and widen<output></output><input type="range" id="dbl" min="0" max="100" step="5" value="35" data-u="%"></label><label class="ctl">Reverb<output></output><input type="range" id="rev" min="0" max="60" step="1" value="14" data-u="%"></label><label class="ctl">Echo<output></output><input type="range" id="dly" min="0" max="60" step="1" value="22" data-u="%"></label><label class="ctl">Echo timing<select id="dlyDiv"><option value="1">Quarter note</option><option value="0.5">Eighth note</option><option value="0.75" selected>Dotted eighth</option></select></label><h3>Mix and master</h3><label class="ctl">Instrumental volume<output></output><input type="range" id="instDb" min="-12" max="6" step="0.5" value="-3" data-u=" dB"></label><label class="ctl">Master bass<output></output><input type="range" id="bass" min="0" max="8" step="0.5" value="3" data-u=" dB"></label><label class="ctl">Timing shift (fixes recording delay)<output></output><input type="range" id="off" min="-300" max="300" step="5" value="0" data-u=" ms"></label><label class="ctl">Loudness<select id="loud"><option value="-17">Gentle</option><option value="-14" selected>Streaming standard</option><option value="-11">Loud</option></select></label></section>
+<details class="adv"><summary>Fine-tune the sound (optional)</summary><section id="s3"><h2>3. Effects rack</h2><p class="hint">Pick a preset, then adjust. Auto-fit, clean-up and effects are applied when you master.</p><label class="ctl">Preset<select id="preset"><option value="dancehall" selected>Dancehall</option><option value="trap">Trap vocals</option><option value="clean">Clean pop</option><option value="raw">Raw, no effects</option></select></label><h3>Auto-fit to the beat</h3><label class="ctl">Mode<select id="fitMode"><option value="off">Off</option><option value="shift">Shift each part to the beat</option><option value="tight" selected>Tighten every phrase to the beat</option></select></label><label class="ctl">Snap to<select id="gridDiv"><option value="1">Quarter notes</option><option value="2" selected>Eighth notes</option><option value="4">Sixteenth notes</option></select></label><label class="ctl">Strength<output></output><input type="range" id="fitStr" min="0" max="100" step="5" value="70" data-u="%"></label><h3>Clean-up</h3><label class="ctl">Remove background noise<output></output><input type="range" id="dn" min="0" max="100" step="5" value="45" data-u="%"></label><h3>Vocal effects</h3><label class="ctl">Vocal volume<output></output><input type="range" id="vocDb" min="-12" max="6" step="0.5" value="0" data-u=" dB"></label><label class="ctl">Presence<output></output><input type="range" id="pres" min="0" max="8" step="0.5" value="4" data-u=" dB"></label><label class="ctl">Warmth<output></output><input type="range" id="warm" min="0" max="100" step="5" value="30" data-u="%"></label><label class="ctl">Double and widen<output></output><input type="range" id="dbl" min="0" max="100" step="5" value="35" data-u="%"></label><label class="ctl">Reverb<output></output><input type="range" id="rev" min="0" max="60" step="1" value="14" data-u="%"></label><label class="ctl">Echo<output></output><input type="range" id="dly" min="0" max="60" step="1" value="22" data-u="%"></label><label class="ctl">Echo timing<select id="dlyDiv"><option value="1">Quarter note</option><option value="0.5">Eighth note</option><option value="0.75" selected>Dotted eighth</option></select></label><h3>Mix and master</h3><label class="ctl">Instrumental volume<output></output><input type="range" id="instDb" min="-12" max="6" step="0.5" value="-3" data-u=" dB"></label><label class="ctl">Master bass<output></output><input type="range" id="bass" min="0" max="8" step="0.5" value="3" data-u=" dB"></label><label class="ctl">Timing shift (fixes recording delay)<output></output><input type="range" id="off" min="-300" max="300" step="5" value="0" data-u=" ms"></label><label class="ctl">Loudness<select id="loud"><option value="-17">Gentle</option><option value="-14" selected>Streaming standard</option><option value="-11">Loud</option></select></label></section></details>
 
 <section id="s4">
-<h2>4. Master</h2>
-<p class="hint">Mixes the instrumental with all your recorded parts, then finishes the track with EQ, compression and a limiter.</p>
-<button class="main" id="goBtn" disabled>Mix and master</button>
-<div class="status" id="goStatus"></div>
+<h2>3. Make it sound pro</h2>
+<p class="hint">The auto-mixer listens to your vocals and your beat, sets everything for you, then masters the song.</p>
+<label class="stl" style="margin-bottom:12px"><input type="checkbox" id="autoOn" checked> Let the auto-mixer set the sound</label>
+<button class="main" id="goBtn" disabled>Auto mix and master</button>
+<div class="status" id="goStatus"></div><div class="status" id="mixNote"></div>
 <audio id="player" controls hidden></audio>
 <div class="stats" id="stats" hidden></div>
 <div class="row" style="margin-top:12px"><button id="dl" hidden>Download WAV</button></div>
@@ -117,9 +120,9 @@ $('instFile').addEventListener('change',function(e){
  .catch(function(){$('instStatus').textContent='Couldn’t read that file. Try an MP3 or WAV.'});
 });
 var tracks=[],busy=false,counting=false,pv=[];
-var names=['Verse 1','Chorus','Verse 2','Bridge','Outro'];
+var names=['Full song','Chorus','Verse 2','Bridge','Outro'];
 function addTrack(){tracks.push({name:names[tracks.length]||('Part '+(tracks.length+1)),start:0,buf:null})}
-addTrack();addTrack();
+addTrack();
 function beep(f){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.2)}
 function autoSync(){
  var l=((ac.baseLatency||0)+(ac.outputLatency||0))*1000+40,v=-Math.min(300,Math.round(l/5)*5);
@@ -247,7 +250,46 @@ function denoiseCh(x,amt){
  return out;}
 function denoise(b,a){var o=ac.createBuffer(b.numberOfChannels,b.length,b.sampleRate);for(var c=0;c<b.numberOfChannels;c++)o.copyToChannel(denoiseCh(b.getChannelData(c),a),c);return o}
 var PRE={trap:{rev:14,dly:22,dbl:35,warm:30,pres:4,dn:45,bass:3,fitMode:'tight',fitStr:70,gridDiv:'2'},clean:{rev:10,dly:0,dbl:0,warm:0,pres:2,dn:25,bass:1,fitMode:'shift',fitStr:100,gridDiv:'2'},raw:{rev:0,dly:0,dbl:0,warm:0,pres:0,dn:0,bass:0,fitMode:'off',fitStr:0}};
+PRE.dancehall={rev:12,dly:18,dbl:25,warm:35,pres:4,dn:45,bass:4,fitMode:'shift',fitStr:60,gridDiv:'2'};
 $('preset').onchange=function(){var m=PRE[this.value];for(var k in m)$(k).value=m[k];sliders()};
+$('preset').onchange.call($('preset'));
+function makeBeat(k,name,btn){
+ var bpm={dembow:100,onedrop:88,afro:104}[k],st=60/bpm/4,bars=16,sr=44100,ctx=new OfflineAudioContext(2,Math.ceil((bars*16*st+1)*sr),sr),mg=ctx.createGain(),cp=ctx.createDynamicsCompressor();
+ mg.gain.value=.8;mg.connect(cp);cp.connect(ctx.destination);
+ var roots=[55,43.65,65.41,49],ch=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]],nb=ctx.createBuffer(1,sr,sr),nd=nb.getChannelData(0);
+ for(var i=0;i<sr;i++)nd[i]=Math.random()*2-1;
+ function tone(ty,f,t,len,g,f2){var o=ctx.createOscillator(),a=ctx.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+len*.5);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(a);a.connect(mg);o.start(t);o.stop(t+len)}
+ function hit(t,len,g,hp){var n=ctx.createBufferSource();n.buffer=nb;var f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=hp;var a=ctx.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+len);n.connect(f);f.connect(a);a.connect(mg);n.start(t);n.stop(t+len)}
+ var P={dembow:{k:[0,4,8,12],s:[3,6,11,14],h:2,t:[],b:[0,10]},onedrop:{k:[8],s:[8],h:2,t:[2,6,10,14],b:[0]},afro:{k:[0,6,10],s:[4,12],h:1,t:[3,7,11],b:[0,6,8]}}[k];
+ for(var bar=0;bar<bars;bar++)for(var s=0;s<16;s++){var t=(bar*16+s)*st,c=bar%4;
+  if(P.k.indexOf(s)>=0)tone('sine',150,t,.28,1,45);
+  if(P.s.indexOf(s)>=0){hit(t,.16,.7,1500);tone('triangle',190,t,.1,.4)}
+  if(s%P.h===0)hit(t,.04,s%4===2?.28:.14,7000);
+  if(P.t.indexOf(s)>=0)ch[c].forEach(function(f){tone('triangle',f,t,.16,.12)});
+  if(P.b.indexOf(s)>=0){var l=s===0?st*8:st*3;tone('sine',roots[c],t,l,.9);tone('triangle',roots[c]*2,t,l,.18)}}
+ btn.textContent='Making beat…';
+ ctx.startRendering().then(function(b){inst=b;grid={bpm:bpm,phase:0};$('bpm').value=bpm;$('instStatus').textContent=name+' ('+bpm+' BPM, '+Math.round(b.duration)+' s)';
+  drawPl();renderTracks();btn.textContent=name;stopPv();var p=ac.createBufferSource();p.buffer=b;p.connect(ac.destination);ac.resume();p.start();p.stop(ac.currentTime+10);p.onended=stopPv;pv.push(p)});
+}
+[['dembow','Dembow riddim'],['onedrop','One drop roots'],['afro','Afro dancehall']].forEach(function(r){var b=document.createElement('button');b.textContent=r[1];b.onclick=function(){makeBeat(r[0],r[1],b)};$('beats').appendChild(b)});
+function stats(b){var x=mono(b),h=Math.floor(b.sampleRate*.02),n=Math.floor(x.length/h),r=[];
+ for(var i=0;i<n;i++){var t=0,c=0;for(var j=0;j<h;j++){var v=x[i*h+j];t+=v*v;if(j&&(v>0)!==(x[i*h+j-1]>0))c++}r.push({e:Math.sqrt(t/h)+1e-7,z:c/h})}
+ var q=r.slice().sort(function(a,b){return a.e-b.e}),lo=q.slice(0,Math.max(1,(n*.12)|0)),hi=q.slice((n*.6)|0),m=function(a,k){return a.reduce(function(s,o){return s+o[k]},0)/a.length};
+ return {top:20*Math.log10(m(hi,'e')),floor:20*Math.log10(m(lo,'e')),zcr:m(hi,'z')}}
+function autoMix(){
+ var tr=tracks.filter(function(t){return t.buf});if(!tr.length||!inst)return;
+ var S=tr.map(function(t){return stats(t.buf)}),av=function(k){return S.reduce(function(a,o){return a+o[k]},0)/S.length},
+ ib=stats(inst),top=av('top'),snr=top-av('floor'),zc=av('zcr'),n=[],set=function(i,v){$(i).value=v};
+ var vd=Math.max(-12,Math.min(6,Math.round((ib.top+parseFloat($('instDb').value)+3-top)*2)/2));set('vocDb',vd);
+ n.push(vd>1?'Your voice was quiet next to the beat, so I turned it up '+vd+' dB.':vd<-1?'Your voice was loud next to the beat, so I turned it down '+(-vd)+' dB.':'Your voice and the beat were already well balanced.');
+ set('dn',snr<20?75:snr<30?55:snr<40?35:15);n.push(snr<30?'There is noticeable background noise, so I cleaned it strongly.':'Your recording is fairly clean, so I cleaned it lightly.');
+ var pr=zc<.04?6:zc<.08?4:2.5;set('pres',pr);n.push(pr>5?'Your voice sounds dark, so I added brightness.':pr<3?'Your voice is already bright, so I kept brightness low.':'I added a little brightness for clarity.');
+ set('rev',snr<25?8:12);
+ if(grid&&$('fitMode').value!=='off'){var step=60/grid.bpm/parseFloat($('gridDiv').value),ds=[];
+  tr.forEach(function(t){onsets(mono(t.buf),t.buf.sampleRate).forEach(function(o){var a=t.start+o;ds.push(Math.abs(grid.phase+Math.round((a-grid.phase)/step)*step-a)/step)})});
+  if(ds.length){var md=ds.sort(function(a,b){return a-b})[ds.length>>1];set('fitStr',md>.3?80:md>.15?60:35);n.push(md>.25?'Your flow was a bit off the beat, so I pulled it in firmly.':'Your timing was close to the beat, so I only nudged it.')}}
+ sliders();$('mixNote').textContent=n.join(' ');
+}
 function render(){
  var sr=44100,gv=function(i){return parseFloat($(i).value)},off=gv('off')/1000,mode=$('fitMode').value,dn=gv('dn')/100,pres=gv('pres'),warm=gv('warm')/100,dbl=gv('dbl')/100,dly=gv('dly')/100,wet=gv('rev')/100;
  var items=tracks.filter(function(t){return t.buf}).map(function(t){var b=dn>0?denoise(t.buf,dn):t.buf;
@@ -300,7 +342,7 @@ function wav(r){
 }
 
 $('goBtn').addEventListener('click',function(){
- var b=$('goBtn'),st=$('goStatus');b.disabled=true;st.textContent='Cleaning, fitting and mastering… this can take up to a minute.';
+ if($('autoOn').checked)autoMix();var b=$('goBtn'),st=$('goStatus');b.disabled=true;st.textContent='Cleaning, fitting and mastering… this can take up to a minute.';
  ['player','stats','dl'].forEach(function(i){$(i).hidden=true});
  setTimeout(function(){
   render().then(function(buf){
